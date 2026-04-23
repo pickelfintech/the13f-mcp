@@ -1,20 +1,24 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "the13f-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Model Context Protocol server for the13f - institutional 13F intelligence in Claude Desktop, Cursor, and VS Code."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+# PEP 639 form. License scanners (PyPI, Glama) expect this bare SPDX
+# identifier with an explicit license-files glob; the older
+# `license = { text = "MIT" }` + `License ::` classifier combo left
+# Glama scoring the package F ("license - not found") on 2026-04-23.
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Pickel Fintech", email = "tom@pickelfintech.com" }]
 keywords = ["13f", "sec", "institutional", "investment", "mcp", "claude", "cursor", "anthropic"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Financial and Insurance Industry",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Office/Business :: Financial :: Investment",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -41,9 +45,9 @@ the13f-mcp = "the13f_mcp.server:main"
 Homepage = "https://the13f.com/developers/"
 Documentation = "https://the13f.com/developers/mcp.html"
 Signup = "https://the13f.com/developers/"
-Source = "https://gitlab.com/pickel-fintech/the13f-mcp"
-Changelog = "https://gitlab.com/pickel-fintech/the13f-mcp/-/blob/main/CHANGELOG.md"
-Issues = "https://gitlab.com/pickel-fintech/the13f-mcp/-/issues"
+Source = "https://github.com/pickelfintech/the13f-mcp"
+Changelog = "https://github.com/pickelfintech/the13f-mcp/blob/main/CHANGELOG.md"
+Issues = "https://github.com/pickelfintech/the13f-mcp/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

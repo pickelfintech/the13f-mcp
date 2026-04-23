@@ -6,6 +6,25 @@ This project follows [Semantic Versioning](https://semver.org/). Before
 `1.0.0`, minor-version bumps may include breaking changes; patch versions
 are always backward-compatible.
 
+## [0.1.2] - 2026-04-23
+
+Metadata fix so Glama.ai and other license scanners can identify the
+license of the package. No behaviour change; feature surface identical
+to 0.1.1.
+
+### Changed
+
+- `pyproject.toml`: migrated from the legacy
+  `license = { text = "MIT" }` + `License :: OSI Approved :: MIT License`
+  classifier combo to the PEP 639 form: bare SPDX identifier
+  `license = "MIT"` plus an explicit `license-files = ["LICENSE"]` glob.
+  Dropped the legacy classifier per PEP 639's "do not mix the two forms"
+  guidance. Bumped the build-system requirement to `setuptools>=77` so
+  the new SPDX field is understood.
+- Glama's safety-scan scored the 0.1.1 listing "License: F - not found"
+  because it only parses PEP 639 metadata; after this fix Glama is
+  expected to score License A on its next rescan.
+
 ## [0.1.1] - 2026-04-23
 
 First public release. Identical feature surface to the 0.1.0 tag below,

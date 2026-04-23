@@ -118,11 +118,12 @@ The MCP host's LLM picks the right tool, fills in arguments, surfaces the
 
 ## Source
 
-Public source: <https://gitlab.com/pickel-fintech/the13f-mcp>. This is the
-snapshot that PyPI and the MCP directories point at. Tag pattern
-`sdk-mcp-vX.Y.Z` on the primary the13f monorepo triggers the PyPI release
-via GitLab CI; bug reports and PRs against this package belong on this
-public repo.
+Public source: <https://github.com/pickelfintech/the13f-mcp>. This is the
+snapshot that PyPI, Glama.ai, and the MCP community list point at. The
+GitHub repo is a push-mirror of the GitLab one at
+`gitlab.com/pickel-fintech/the13f-mcp`; GitLab remains the primary and
+also carries the release CI. Bug reports and PRs are accepted on either
+side.
 
 ## License
 
