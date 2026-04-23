@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the13f-mcp"
+version = "0.1.1"
+description = "Model Context Protocol server for the13f - institutional 13F intelligence in Claude Desktop, Cursor, and VS Code."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Pickel Fintech", email = "tom@pickelfintech.com" }]
+keywords = ["13f", "sec", "institutional", "investment", "mcp", "claude", "cursor", "anthropic"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=1.0",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+the13f-mcp = "the13f_mcp.server:main"
+
+[project.urls]
+Homepage = "https://the13f.com/developers/"
+Documentation = "https://the13f.com/developers/mcp.html"
+Signup = "https://the13f.com/developers/"
+Source = "https://gitlab.com/pickel-fintech/the13f-mcp"
+Changelog = "https://gitlab.com/pickel-fintech/the13f-mcp/-/blob/main/CHANGELOG.md"
+Issues = "https://gitlab.com/pickel-fintech/the13f-mcp/-/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
